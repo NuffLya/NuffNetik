@@ -1,0 +1,338 @@
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.App-header {
+  background: #1a1a1a;
+  padding: 1.5rem;
+  border-bottom: 2px solid #333;
+}
+
+.App-header h1 {
+  color: #00ff88;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.tabs {
+  display: flex;
+  background: #1a1a1a;
+  border-bottom: 1px solid #333;
+  padding: 0 1rem;
+  gap: 0.5rem;
+}
+
+.tabs button {
+  padding: 1rem 2rem !important;
+  background: transparent !important;
+  border: none !important;
+  color: #888 !important;
+  cursor: pointer !important;
+  border-bottom: 3px solid transparent !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  position: relative !important;
+  border-radius: 6px 6px 0 0 !important;
+  letter-spacing: 0.3px !important;
+}
+
+.tabs button::after {
+  content: '' !important;
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 50% !important;
+  width: 0 !important;
+  height: 3px !important;
+  background: linear-gradient(90deg, transparent, #00ff88, transparent) !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transform: translateX(-50%) !important;
+  box-shadow: 0 0 10px rgba(0, 255, 136, 0.5) !important;
+}
+
+.tabs button:hover {
+  color: #00ff88 !important;
+  background: rgba(0, 255, 136, 0.08) !important;
+}
+
+.tabs button.active {
+  color: #00ff88 !important;
+  font-weight: 700 !important;
+}
+
+.tabs button.active::after {
+  width: 90% !important;
+}
+
+.tabs button:hover::after {
+  width: 70% !important;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.7), transparent) !important;
+}
+
+.content {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.card {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.card h2 {
+  color: #00ff88;
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #ccc;
+  font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem;
+  background: #0f0f0f;
+  border: 1px solid #333;
+  border-radius: 4px;
+  color: #e0e0e0;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.form-group textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #00ff88;
+}
+
+.btn {
+  padding: 1rem 2.5rem !important;
+  background: linear-gradient(135deg, #00ff88 0%, #00cc6f 100%) !important;
+  color: #000 !important;
+  border: none !important;
+  border-radius: 10px !important;
+  cursor: pointer !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  box-shadow: 0 6px 20px rgba(0, 255, 136, 0.4), 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  position: relative !important;
+  overflow: hidden !important;
+  letter-spacing: 0.8px !important;
+  text-transform: uppercase !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif !important;
+  width: auto !important;
+  min-width: 150px !important;
+}
+
+.btn::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: -100% !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent) !important;
+  transition: left 0.6s ease !important;
+}
+
+.btn:hover::before {
+  left: 100% !important;
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, #00ffaa 0%, #00ff88 100%) !important;
+  box-shadow: 0 8px 25px rgba(0, 255, 136, 0.5), 0 6px 15px rgba(0, 0, 0, 0.4) !important;
+  transform: translateY(-3px) scale(1.02) !important;
+}
+
+.btn:active {
+  transform: translateY(-1px) scale(0.98) !important;
+  box-shadow: 0 4px 12px rgba(0, 255, 136, 0.4), 0 2px 6px rgba(0, 0, 0, 0.3) !important;
+}
+
+.btn:disabled {
+  background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%) !important;
+  color: #666 !important;
+  cursor: not-allowed !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;
+  transform: none !important;
+  opacity: 0.6 !important;
+}
+
+.btn:disabled:hover {
+  transform: none !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;
+  background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%) !important;
+}
+
+.result {
+  background: #0f0f0f;
+  border: 1px solid #333;
+  border-radius: 4px;
+  padding: 1rem;
+  margin-top: 1rem;
+  white-space: pre-wrap;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.loading {
+  color: #00ff88;
+  text-align: center;
+  padding: 2rem;
+}
+
+.error {
+  background: #2a1a1a;
+  border: 1px solid #ff4444;
+  color: #ff6666;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-top: 1rem;
+}
+
+.success {
+  color: #00ff88;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.file-list {
+  list-style: none;
+}
+
+.file-list li {
+  padding: 0.75rem;
+  background: #0f0f0f;
+  border: 1px solid #333;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.file-list li:hover {
+  background: #1a1a1a;
+  border-color: #00ff88;
+}
+
+.file-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-small {
+  padding: 0.5rem 1rem !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  border-radius: 6px !important;
+  letter-spacing: 0.3px !important;
+}
+
+input[type="checkbox"] {
+  appearance: none !important;
+  width: 20px !important;
+  height: 20px !important;
+  border: 2px solid #00ff88 !important;
+  border-radius: 4px !important;
+  background: #0f0f0f !important;
+  cursor: pointer !important;
+  position: relative !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  margin-right: 0.75rem !important;
+  flex-shrink: 0 !important;
+  box-shadow: 0 2px 6px rgba(0, 255, 136, 0.2) !important;
+}
+
+input[type="checkbox"]:hover {
+  border-color: #00ffaa !important;
+  box-shadow: 0 4px 12px rgba(0, 255, 136, 0.4) !important;
+  transform: scale(1.1) !important;
+}
+
+input[type="checkbox"]:checked {
+  background: linear-gradient(135deg, #00ff88 0%, #00cc6f 100%) !important;
+  border-color: #00ff88 !important;
+  box-shadow: 0 4px 12px rgba(0, 255, 136, 0.5) !important;
+}
+
+input[type="checkbox"]:checked::after {
+  content: '✓' !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  color: #000 !important;
+  font-size: 14px !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+}
+
+input[type="checkbox"]:active {
+  transform: scale(0.95) !important;
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%) !important;
+  color: #e0e0e0 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(0, 255, 136, 0.3) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px !important;
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(135deg, #3a3a3a 0%, #2f2f2f 100%) !important;
+  box-shadow: 0 6px 18px rgba(0, 255, 136, 0.2), 0 4px 8px rgba(0, 0, 0, 0.4) !important;
+  border-color: rgba(0, 255, 136, 0.5) !important;
+  transform: translateY(-2px) scale(1.03) !important;
+  color: #00ff88 !important;
+}
+
+.btn-secondary:active {
+  transform: translateY(0) scale(0.98) !important;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid #333;
+  border-top: 3px solid #00ff88;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}

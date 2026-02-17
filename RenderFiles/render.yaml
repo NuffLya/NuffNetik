@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: nuffnetik
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PUBLIC_URL
+        # Укажите URL этого сервиса после деплоя (например https://nuffnetik-iplogger.onrender.com)
+        value: ""
+      - key: PORT
+        value: "8000"
+      - key: IPINFO_TOKEN
+        # Опционально: для геолокации IP в хитах (ipinfo.io)
+        value: ""
